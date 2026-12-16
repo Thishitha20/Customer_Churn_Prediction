@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Prediction</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Churn<span>Predict</span></h2>
+        <p class="side-label">MAIN MENU</p>
+        <a class="active" href="/">Dashboard</a>
+        <a href="/history">Prediction History</a>
+        <div class="side-note">
+            AI-powered customer retention analytics
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <p class="eyebrow">CUSTOMER ANALYTICS</p>
+                <h1>Churn Prediction Dashboard</h1>
+                <p class="subtitle">
+                    Analyze customer information and predict churn risk.
+                </p>
+            </div>
+        </header>
+
+        <section class="info-card">
+            <h3>Customer Information</h3>
+            <p>Enter the customer's details to generate a prediction.</p>
+
+            <form id="predictionForm">
+                <div class="form-grid">
+
+                    
+<label>Gender
+    <select name="gender" required>
+        <option value="" selected disabled>Select Gender</option>
+        <option value="Female">Female</option>
+        <option value="Male">Male</option>
+    </select>
+</label>
+
+
+                    <label>Senior Citizen
+    <select name="SeniorCitizen" required>
+        <option value="" selected disabled>Select Senior Citizen</option>
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+</label>
+
+                    <label>Partner
+    <select name="Partner" required>
+        <option value="" selected disabled>Select Partner</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+</label>
+
+                    <label>Dependents
+    <select name="Dependents" required>
+        <option value="" selected disabled>Select Dependents</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+</label>
+
+                    <label>Tenure (months)
+                        <input type="number" name="tenure" min="0"
+       max="100" placeholder="Enter tenure in months" required>
+                    </label>
+
+                    <label>Phone Service
+    <select name="PhoneService" required>
+        <option value="" selected disabled>Select Phone Service</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+</label>
+
+                    <label>Multiple Lines
+    <select name="MultipleLines" required>
+        <option value="" selected disabled>Select Multiple Lines</option>
+        <option>No</option>
+        <option>Yes</option>
+        <option>No phone service</option>
+    </select>
+</label>
+
+                    <label>Internet Service
+    <select name="InternetService" required>
+        <option value="" selected disabled>Select Internet Service</option>
+        <option>DSL</option>
+        <option>Fiber optic</option>
+        <option>No</option>
+    </select>
+</label>
+
+                    <label>Online Security
+    <select name="OnlineSecurity" required>
+        <option value="" selected disabled>Select Online Security</option>
+        <option>No</option>
+        <option>Yes</option>
+        <option>No internet service</option>
+    </select>
+</label>
+
+                    <label>Online Backup
+    <select name="OnlineBackup" required>
+        <option value="" selected disabled>Select Online Backup</option>
+        <option>Yes</option>
+        <option>No</option>
+        <option>No internet service</option>
+    </select>
+</label>
+
+                    <label>Device Protection
+    <select name="DeviceProtection" required>
+        <option value="" selected disabled>Select Device Protection</option>
+        <option>No</option>
+        <option>Yes</option>
+        <option>No internet service</option>
+    </select>
+</label>
+
+                    <label>Tech Support
+    <select name="TechSupport" required>
+        <option value="" selected disabled>Select Tech Support</option>
+        <option>No</option>
+        <option>Yes</option>
+        <option>No internet service</option>
+    </select>
+</label>
+
+                    <label>Streaming TV
+    <select name="StreamingTV" required>
+        <option value="" selected disabled>Select Streaming TV</option>
+        <option>Yes</option>
+        <option>No</option>
+        <option>No internet service</option>
+    </select>
+</label>
+
+                    <label>Streaming Movies
+    <select name="StreamingMovies" required>
+        <option value="" selected disabled>Select Streaming Movies</option>
+        <option>No</option>
+        <option>Yes</option>
+        <option>No internet service</option>
+    </select>
+</label>
+
+                    <label>Contract
+    <select name="Contract" required>
+        <option value="" selected disabled>Select Contract</option>
+        <option>Month-to-month</option>
+        <option>One year</option>
+        <option>Two year</option>
+    </select>
+</label>
+
+                    <label>Paperless Billing
+    <select name="PaperlessBilling" required>
+        <option value="" selected disabled>Select Paperless Billing</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+</label>
+
+                    <label>Payment Method
+    <select name="PaymentMethod" required>
+        <option value="" selected disabled>Select Payment Method</option>
+        <option>Electronic check</option>
+        <option>Mailed check</option>
+        <option>Bank transfer (automatic)</option>
+        <option>Credit card (automatic)</option>
+    </select>
+</label>
+
+                    <label>Monthly Charges
+                        <input type="number" name="MonthlyCharges"
+       min="0" step="0.01" placeholder="Enter monthly charges" required>
+                    </label>
+
+                    <label>Total Charges
+                        <input type="number" name="TotalCharges"
+       min="0" step="0.01" placeholder="Enter total charges" required>
+                    </label>
+                </div>
+
+                <button type="submit" id="predictButton">
+                    Predict Customer Churn
+                </button>
+                <button type="button" id="downloadBtn" class="download-btn">
+    Download Prediction Report
+</button>
+            </form>
+        </section>
+
+        <section id="resultCard" class="result-card hidden">
+            <h3>Prediction Result</h3>
+            <div class="result-grid">
+                <div>
+                    <p class="result-label">Prediction</p>
+                    <h2 id="prediction">--</h2>
+                </div>
+                <div>
+                    <p class="result-label">Churn Probability</p>
+                    <h2 id="probability">--%</h2>
+                </div>
+                <div>
+                    <p class="result-label">Risk Level</p>
+                    <h2 id="risk">--</h2>
+                </div>
+            </div>
+            <p id="resultMessage"></p>
+            <div id="recommendationBox" class="recommendation-box hidden">
+    <h3>Recommended Retention Actions</h3>
+    <ul id="recommendationList"></ul>
+</div>
+        </section>
+
+            <p id="errorMessage" class="error"></p>
+
+            <!-- Project Statistics -->
+        <section class="stats-section">
+
+    <div class="analytics-heading">
+        <h2>Customer Overview</h2>
+        <p>Key statistics from the Telco Customer Churn dataset.</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Customers</h3>
+            <p>7,043</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Churned Customers</h3>
+            <p>1,869</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Retained Customers</h3>
+            <p>5,174</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Churn Rate</h3>
+            <p>26.54%</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Model Performance Comparison -->
+<section class="comparison-section">
+
+    <div class="analytics-heading">
+        <h2>Model Performance Comparison</h2>
+        <p>Performance of the three machine learning models trained in this project.</p>
+    </div>
+
+    <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1 Score</th>
+                    <th>ROC-AUC</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Logistic Regression</td>
+                    <td>73.81%</td>
+                    <td>50.43%</td>
+                    <td>78.34%</td>
+                    <td>61.36%</td>
+                    <td>84.13%</td>
+                </tr>
+
+                <tr>
+                    <td>Decision Tree</td>
+                    <td>74.02%</td>
+                    <td>50.68%</td>
+                    <td>79.14%</td>
+                    <td>61.80%</td>
+                    <td>82.87%</td>
+                </tr>
+
+                <tr>
+                    <td>Random Forest</td>
+                    <td>75.66%</td>
+                    <td>52.93%</td>
+                    <td>74.87%</td>
+                    <td>62.02%</td>
+                    <td>83.77%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+<section class="analytics-section" id="analytics">
+
+    <div class="analytics-heading">
+        <h2>Customer Analytics Dashboard</h2>
+        <p>Explore customer churn patterns and understand customer behaviour.</p>
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="chart-card">
+            <h3>Customer Churn Distribution</h3>
+            <p>Comparison of customers who stayed and customers who left.</p>
+            <img src="{{ url_for('static', filename='images/churn_distribution.png') }}"
+                 alt="Customer churn distribution chart">
+        </div>
+
+        <div class="chart-card">
+            <h3>Churn by Contract Type</h3>
+            <p>Understand how contract types relate to customer churn.</p>
+            <img src="{{ url_for('static', filename='images/churn_by_contract.png') }}"
+                 alt="Churn by contract chart">
+        </div>
+
+        <div class="chart-card">
+            <h3>Customer Tenure Distribution</h3>
+            <p>Explore how long customers stay with the company.</p>
+            <img src="{{ url_for('static', filename='images/tenure_distribution.png') }}"
+                 alt="Customer tenure distribution chart">
+        </div>
+
+        <div class="chart-card">
+            <h3>Monthly Charges by Churn</h3>
+            <p>Compare monthly charges for customers who stayed and left.</p>
+            <img src="{{ url_for('static', filename='images/monthly_charges_by_churn.png') }}"
+                 alt="Monthly charges by churn chart">
+        </div>
+          <!-- Feature Importance Chart -->
+        <div class="chart-card">
+            <h3>Top 15 Features Influencing Churn</h3>
+            <p>Explore which customer features the Random Forest model relies on most.</p>
+            <img src="{{ url_for('static', filename='images/feature_importance.png') }}"
+                 alt="Top 15 customer churn feature importance chart">
+        </div>
+
+    </div>
+</section>
+
+<!-- Customer Risk Insights -->
+<section class="insights-section">
+
+    <div class="analytics-heading">
+        <h2>Customer Risk Insights</h2>
+        <p>Important factors businesses should monitor to reduce customer churn.</p>
+    </div>
+
+    <div class="insights-grid">
+
+        <div class="insight-card">
+            <h3>Contract Type</h3>
+            <p>Customers with month-to-month contracts may require more attention.</p>
+            <span>Retention Strategy: Offer long-term contract benefits.</span>
+        </div>
+
+        <div class="insight-card">
+            <h3>Customer Tenure</h3>
+            <p>New customers may need additional support during their initial months.</p>
+            <span>Retention Strategy: Provide onboarding assistance.</span>
+        </div>
+
+        <div class="insight-card">
+            <h3>Monthly Charges</h3>
+            <p>Review customer pricing and identify customers who may find their plans expensive.</p>
+            <span>Retention Strategy: Offer suitable plans and discounts.</span>
+        </div>
+
+        <div class="insight-card">
+            <h3>Support Services</h3>
+            <p>Monitor customers who do not use online security or technical support services.</p>
+            <span>Retention Strategy: Improve customer support engagement.</span>
+        </div>
+
+    </div>
+</section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
